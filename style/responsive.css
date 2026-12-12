@@ -1,0 +1,785 @@
+html {
+  scroll-padding-top: 85px;
+}
+body {
+  overflow-x: clip;
+}
+img, svg {
+  max-width: 100%;
+}
+.container, .featured, .info-strip, .about-section, .releases-section, .site-footer {
+  min-width: 0;
+}
+/* =========================================
+   LARGE LAPTOPS — 1200px
+========================================= */
+@media (max-width: 1200px) {
+  :root {
+    --width: 1000px;
+    --page-gutter: 36px;
+  }
+  .nav {
+    padding-inline: 20px;
+  }
+  .nav-links {
+    gap: 19px;
+  }
+  .hero {
+    padding-top: 125px;
+  }
+  .hero h1 {
+    max-width: 760px;
+  }
+  .featured-inner {
+    gap: 20px;
+  }
+  .featured-content {
+    padding: 25px 28px;
+  }
+  .release-panel, .about-panel {
+    padding: 30px;
+  }
+  .footer-main {
+    gap: 40px;
+  }
+  .footer-links {
+    gap: 35px;
+  }
+}
+/* =========================================
+   TABLET LANDSCAPE — 1024px
+========================================= */
+@media (max-width: 1024px) {
+  .nav-links {
+    gap: 14px;
+  }
+  .nav-links a {
+    font-size: 12px;
+  }
+  .nav-button {
+    padding: 7px 10px;
+  }
+  .hero {
+    padding-top: 110px;
+  }
+  .hero h1 {
+    max-width: 720px;
+    font-size: clamp(42px, 6.5vw, 58px);
+  }
+  .featured-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+  .featured-content h2 {
+    font-size: clamp(30px, 4vw, 42px);
+  }
+  .info-item {
+    padding: 20px 17px;
+  }
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+  }
+  .about-main {
+    align-items: flex-start;
+    text-align: center;
+  }
+  .about-main h2 {
+    font-size: clamp(34px, 4.5vw, 48px);
+  }
+  .about-main > p {
+    margin: 22px 0;
+  }
+  .about-layout img {
+    width: 100%;
+    height: 100%;
+    max-height: 340px;
+    object-fit: cover;
+  }
+  .release-grid {
+    gap: 12px;
+  }
+  .release-panel {
+    padding: 28px;
+  }
+  .release-title h3 {
+    font-size: 15px;
+  }
+  .faq-grid {
+    padding: 12px;
+    gap: 14px;
+  }
+  .faq-question {
+    gap: 15px;
+    padding: 20px;
+    font-size: 13px;
+  }
+  .faq-answer p {
+    padding-left: 49px;
+    font-size: 13px;
+  }
+  .faq-item.active .faq-answer p {
+    padding-bottom: 20px;
+  }
+  .footer-main {
+    padding: 65px 20px;
+    gap: 35px;
+  }
+  .footer-links {
+    gap: 25px;
+  }
+}
+/* =========================================
+   TABLET / SMALL LAPTOP — 850px
+========================================= */
+@media (max-width: 850px) {
+  .nav {
+    position: relative;
+    min-height: 65px;
+  }
+  .menu-button {
+    display: block;
+  }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0px);
+    left: 0;
+    right: 0;
+    z-index: 150;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 0 0 24px 24px;
+    background: whitesmoke;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .07);
+  }
+  .nav-links.active, .nav-links.open {
+    display: flex;
+  }
+  .nav-links > a {
+    display: flex;
+    align-items: center;
+    min-height: 45px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  .nav-links .nav-button {
+    justify-content: center;
+    margin-top: 8px;
+  }
+  .hero {
+    padding-top: 100px;
+  }
+  .hero > .margin {
+    padding-left: 2%;
+  }
+  .featured-inner {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .featured-art {
+    width: 100%;
+  }
+  .featured-art img {
+    width: 100%;
+    max-height: 440px;
+    object-fit: cover;
+    object-position: center;
+  }
+  .featured-content {
+    padding: 30px 25px;
+  }
+  .featured-content > p {
+    margin: 20px 0;
+  }
+  .info-strip {
+    margin-bottom: 0;
+  }
+  .info-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 20px;
+  }
+  .release-panel-top h2 {
+    font-size: clamp(36px, 5vw, 48px);
+  }
+  .faq-grid {
+    padding: 0;
+  }
+  .footer-main {
+    flex-direction: column;
+    gap: 45px;
+    min-height: auto;
+  }
+  .footer-brand {
+    max-width: 400px;
+  }
+  .footer-links {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+/* =========================================
+   MOBILE — 700px
+========================================= */
+@media (max-width: 700px) {
+  /* GENERAL SPACING */
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+  .distribution {
+    margin-top: 20px;
+    padding-block: 20px;
+  }
+  .featured {
+    margin-top: 0;
+  }
+  .info-strip {
+    margin-top: 16px;
+  }
+  .about-section, .releases-section, .faq-section {
+    margin-top: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .about-panel, .release-panel {
+    margin-top: 0;
+  }
+  .services-offer {
+    padding-top: 65px;
+    padding-bottom: 28px;
+  }
+  /* RELEASES CAROUSEL */
+  .release-panel {
+    height: auto;
+    min-height: 0;
+    padding: 25px 18px 22px;
+    overflow: hidden;
+  }
+  .release-panel-top {
+    justify-content: center;
+    text-align: center;
+  }
+  .release-panel-top > div {
+    align-items: center;
+  }
+  .release-panel-top h2 {
+    max-width: 100%;
+    font-size: clamp(36px, 8vw, 48px);
+  }
+  .release-panel-top p {
+    max-width: 100%;
+    margin: 17px 0 22px;
+    font-size: 12px;
+  }
+  .release-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 13px;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    margin-top: 5px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .release-grid::-webkit-scrollbar {
+    display: none;
+	  
+  }
+  .release-grid > .release-card {
+	  
+    display: block;
+    flex: 0 0 86%;
+    width: 86%;
+    min-width: 0;
+    max-width: 86%;
+    height: auto;
+    padding: 10px;
+    margin: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .release-grid > .release-card .release-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+  }
+  .release-grid > .release-card .release-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .release-archive {
+    display: none;
+  }
+  .release-accordion summary {
+    display: none;
+  }
+  .release-details {
+    padding: 14px 3px 4px;
+  }
+  .release-meta {
+    font-size: 8px;
+  }
+  .release-title {
+    margin-top: 13px;
+  }
+  .release-title h3 {
+    font-size: 16px;
+  }
+  .release-title p {
+    font-size: 10px;
+  }
+}
+/* =========================================
+   SMALL MOBILE — 480px
+========================================= */
+@media (max-width: 480px) {
+  /* GLOBAL */ :root {
+    --page-gutter: 20px;
+  }
+  body::before, body::after {
+    display: none;
+  }
+  .section {
+    padding-block: 65px;
+  }
+  .header {
+    position: sticky;
+    top: 0;
+  }
+  /* NAVIGATION */
+  .nav {
+    width: calc(100% - 30px);
+    min-height: 57px;
+    padding-inline: 11px;
+  }
+  .brand {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .footer-brand-mark {
+    width: 23px;
+    height: 23px;
+    font-size: 12px;
+  }
+  /* HERO */
+  .hero {
+    padding-top: 70px;
+    padding-bottom: 40px;
+  }
+  .hero > .margin {
+    padding-left: 0;
+  }
+  .hero h1 {
+    max-width: 550px;
+    font-size: clamp(36px, 9.5vw, 44px);
+    line-height: 1.04;
+    letter-spacing: -.075em;
+  }
+  .hero-description {
+    max-width: 400px;
+    margin-top: 18px;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .hero-proof {
+    margin-top: 24px;
+    margin-left: 2%;
+  }
+  .hero-actions {
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 25px;
+  }
+  .hero-actions a {
+    min-height: 42px;
+    padding-inline: 13px;
+    font-size: 11px;
+  }
+  /* DISTRIBUTION */
+  .distribution {
+    margin-top: 38px;
+    padding-block: 32px;
+  }
+  .distribution-logos, .footer-marquee-logos {
+    gap: 28px;
+    padding-right: 35px;
+  }
+  .distribution-logo, .footer-marquee-logo {
+    font-size: 13px;
+  }
+  .distribution-logo iconify-icon, .footer-marquee-logo iconify-icon {
+    width: 19px;
+    height: 19px;
+    flex-basis: 19px;
+    font-size: 19px;
+  }
+  .featured {
+    padding: 9px;
+    border-radius: 19px;
+  }
+  .featured-inner {
+    grid-template-columns: 1fr;
+  }
+  .featured-art {
+    border-radius: 11px;
+  }
+  .featured-art img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+  }
+  .featured-content {
+    padding: 22px 12px 18px;
+  }
+  .featured-meta {
+    gap: 7px;
+    margin-bottom: 18px;
+  }
+  .meta-pill, .meta-pill-active {
+    padding: 7px 10px;
+    font-size: 9px;
+  }
+  .featured-content h2 {
+    max-width: 100%;
+    font-size: 34px;
+  }
+  .featured-content > p {
+    max-width: 100%;
+    margin: 18px 0;
+    font-size: 12px;
+  }
+  .featured-content .primary-button, .featured-content .secondary-button {
+    min-height: 40px;
+    min-width: 100px;
+    margin-top: 8px;
+    padding-inline: 15px;
+    font-size: 11px;
+  }
+  .featured-content .secondary-button {
+    margin-left: 5px;
+  }
+  /* INFO STRIP */
+  .info-strip {
+    grid-template-columns: 1fr;
+    margin: 16px auto 0;
+    border-radius: 18px;
+  }
+  .info-item {
+    flex-direction: row;
+    align-items: center;
+    gap: 13px;
+    padding: 16px 19px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .info-item:last-child {
+    border-bottom: 0;
+  }
+  .info-icon {
+    width: 34px;
+    height: 34px;
+  }
+  .info-item strong {
+    font-size: 12px;
+  }
+  .info-item span {
+    font-size: 11px;
+  }
+  /* ABOUT */
+  .about-panel {
+    padding: 21px;
+    border-radius: 19px;
+  }
+  .about-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .about-main {
+    align-items: flex-start;
+    text-align: center;
+  }
+  .about-main h2 {
+    max-width: 100%;
+    font-size: 35px;
+  }
+  .about-main > p {
+    max-width: 100%;
+    margin: 18px 0 5px;
+    font-size: 12px;
+    line-height: 1.75;
+  }
+  .about-layout img {
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 11px;
+  }
+  .category-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+    gap: 8px;
+    width: 100%;
+    margin-top: 22px;
+  }
+  /* RELEASES */
+  .release-panel {
+    padding: 22px 15px;
+    border-radius: 19px;
+  }
+  .release-panel-top {
+    justify-content: flex-start;
+    text-align: center;
+  }
+  .release-panel-top > div {
+    align-items: flex-start;
+  }
+  .release-panel-top h2 {
+    max-width: 100%;
+    font-size: 38px;
+  }
+  .release-panel-top p {
+    max-width: 100%;
+    margin: 17px 0 22px;
+    font-size: 12px;
+  }
+  .release-grid {
+    gap: 11px;
+  }
+  .release-grid > .release-card, .release-card {
+    flex-basis: 90%;
+    width: 90%;
+    max-width: 90%;
+  }
+  .release-grid > .release-card {
+    padding: 6px;
+  }
+  .release-details {
+    padding: 12px 3px 4px;
+  }
+  .release-meta {
+    font-size: 7px;
+  }
+  .release-title h3 {
+    font-size: 14px;
+  }
+  .release-title p {
+    font-size: 9px;
+  }
+  /* SERVICES */
+  .services-offer {
+    padding-inline: 15px;
+  }
+  .services-offer-heading h2 {
+    font-size: 37px;
+  }
+  .services-offer-card {
+    padding-inline: 17px;
+  }
+  .services-offer-includes {
+    gap: 13px;
+  }
+  /* FAQ */
+  .faq-question {
+    padding: 17px 14px;
+    font-size: 11px;
+  }
+  .faq-answer p {
+    padding-left: 41px;
+    font-size: 11px;
+  }
+  /* FOOTER */
+  .footer-links {
+    gap: 27px 15px;
+  }
+  .footer-bottom-name {
+    font-size: 16px;
+  }
+}
+/* =========================================
+   VERY SMALL MOBILE — 360px
+========================================= */
+@media (max-width: 360px) {
+  .brand {
+    font-size: 11px;
+  }
+  .hero {
+    padding-top: 70px;
+  }
+  .hero h1 {
+    font-size: 35px;
+  }
+  .hero-actions {
+    align-items: stretch;
+  }
+  .hero-actions a {
+    white-space: normal;
+    text-align: center;
+  }
+  .featured-content h2 {
+    font-size: 30px;
+  }
+  .release-grid > .release-card {
+    flex-basis: 94%;
+    width: 94%;
+    max-width: 94%;
+  }
+  .release-panel-top h2 {
+    font-size: 34px;
+  }
+  .services-offer-heading h2 {
+    font-size: 33px;
+  }
+  .services-offer-card {
+    padding-inline: 14px;
+  }
+  .services-price-amount {
+    font-size: 53px;
+  }
+  .footer-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 10px;
+  }
+  .footer-bottom-name {
+    font-size: 14px;
+  }
+  .footer-bottom > span {
+    font-size: 8px;
+  }
+}
+/* =========================================
+   LANDSCAPE MOBILE
+========================================= */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    padding-top: 55px;
+    padding-bottom: 35px;
+  }
+  .hero h1 {
+    max-width: 750px;
+  }
+  .nav-links {
+    max-height: 75vh;
+    overflow-y: auto;
+  }
+}
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* =========================================
+   SHARED SECTION WIDTH & SPACING
+   One layout system for all main sections.
+========================================= */ :root {
+  --section-gap: clamp(42px, 5.5vw, 64px);
+  --section-width: min(calc(100% - var(--page-gutter) * 2), var(--width));
+}
+.featured, .info-strip, .about-section, .tools-sections, .releases-section, .faq-section, .site-footer {
+  width: var(--section-width);
+  max-width: var(--width);
+  min-width: 0;
+  margin-left: auto;
+  margin-right: auto;
+}
+.featured, .info-strip, .about-section, .tools-sections, .releases-section, .services-offer, .faq-section {
+  margin-top: 0;
+  margin-bottom: var(--section-gap);
+}
+/* The info strip uses exactly the same outer width as the featured panel. */
+.info-strip {
+  width: var(--section-width);
+  margin: 0 auto var(--section-gap);
+}
+/* The tools cards share the full section width without an extra inset. */
+.tools-sections {
+  padding-inline: 0;
+}
+.site-footer {
+  margin-top: 0;
+}
+@media (max-width: 850px) {
+  :root {
+    --section-gap: 48px;
+  }
+}
+@media (max-width: 700px) {
+  :root {
+    --section-gap: 38px;
+  }
+  .featured, .info-strip, .about-section, .tools-sections, .releases-section, .faq-section, .site-footer {
+    width: var(--section-width);
+  }
+  .featured, .about-section, .tools-sections, .releases-section, .faq-section {
+    margin: 0 auto var(--section-gap);
+  }
+  .info-strip {
+    margin: 0 auto var(--section-gap);
+  }
+
+  .services-offer {
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-bottom: var(--section-gap);
+  }
+  .faq-section {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .site-footer {
+    margin: 0 auto;
+  }
+}
+@media (max-width: 480px) {
+  :root {
+    --section-gap: 30px;
+  }
+}
+/* CONSISTENT SECTION SPACING */
+.featured, .info-strip, .about-section, .releases-section, .tools-sections, .faq-section {
+  width: calc(100% - 64px);
+  max-width: var(--width);
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (max-width: 700px) {
+  .featured, .info-strip, .about-section, .releases-section, .tools-sections, .faq-section {
+    width: calc(100% - 30px);
+  }
+}
