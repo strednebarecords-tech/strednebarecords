@@ -677,13 +677,13 @@ body::after {
   animation: releaseCardIn .45s cubic-bezier(.2, .7, .2, 1) forwards;
 }
 .release-accordion[open] .release-grid-archive .release-card:nth-child(3n + 1) {
-  animation-delay: .04s;
+  animation-delay: .03s;
 }
 .release-accordion[open] .release-grid-archive .release-card:nth-child(3n + 2) {
   animation-delay: .04s;
 }
 .release-accordion[open] .release-grid-archive .release-card:nth-child(3n + 3) {
-  animation-delay: .04s;
+  animation-delay: .05s;
 }
 @keyframes releaseCardIn {
   to {
