@@ -747,7 +747,7 @@ h3 {
 
   .distribution {
     margin-top: 32px;
-    padding-block: 27px;
+    padding-block: 30px;
   }
 
   .distribution-logos,
@@ -1104,6 +1104,7 @@ h3 {
   /* SERVICES */
 
   .services-offer {
+
     padding: 0 0 10px;
     text-align: center;
   }
@@ -1383,7 +1384,7 @@ h3 {
 
   .distribution {
     margin-top: 26px;
-    padding-block: 23px;
+    padding-block: 30px;
   }
 
   .distribution-logos,
@@ -1568,6 +1569,7 @@ h3 {
   /* SERVICES */
 
   .services-offer-heading h2 {
+	  
     font-size: clamp(32px, 8.5vw, 40px);
     line-height: 1.08;
   }
@@ -1816,10 +1818,6 @@ h3 {
     transition-duration: .01ms !important;
   }
 
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
 
   .distribution-track,
   .footer-marquee-track {
