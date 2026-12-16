@@ -1,54 +1,59 @@
 
 document.addEventListener("DOMContentLoaded", async () => {
 
-    /* =========================================
-       MOBILE NAVIGATION
-    ========================================= */
+   /* =========================================
+   MOBILE NAVIGATION
+========================================= */
 
-    const menuButton = document.getElementById("menuButton");
-    const navLinks = document.getElementById("navLinks");
+const menuButton = document.getElementById("menuButton");
+const navLinks = document.getElementById("navLinks");
 
-    function closeMenu() {
-        if (!menuButton || !navLinks) return;
+function closeMenu() {
+    if (!menuButton || !navLinks) return;
 
-        navLinks.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Open navigation");
-        document.body.classList.remove("menu-open");
-    }
+    navLinks.classList.remove("open");
+    menuButton.classList.remove("active");
 
-    if (menuButton && navLinks) {
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open navigation");
 
-        menuButton.addEventListener("click", () => {
-            const isOpen = navLinks.classList.toggle("open");
+    document.body.classList.remove("menu-open");
+}
 
-            menuButton.setAttribute("aria-expanded", String(isOpen));
-            menuButton.setAttribute(
-                "aria-label",
-                isOpen ? "Close navigation" : "Open navigation"
-            );
+if (menuButton && navLinks) {
 
-            document.body.classList.toggle("menu-open", isOpen);
-        });
+    menuButton.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
 
-        navLinks.querySelectorAll("a").forEach(link => {
-            link.addEventListener("click", closeMenu);
-        });
+        menuButton.classList.toggle("active", isOpen);
 
-        document.addEventListener("click", event => {
-            if (
-                navLinks.classList.contains("open") &&
-                !navLinks.contains(event.target) &&
-                !menuButton.contains(event.target)
-            ) {
-                closeMenu();
-            }
-        });
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation" : "Open navigation"
+        );
 
-        document.addEventListener("keydown", event => {
-            if (event.key === "Escape") closeMenu();
-        });
-    }
+        document.body.classList.toggle("menu-open", isOpen);
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("click", event => {
+        if (
+            navLinks.classList.contains("open") &&
+            !navLinks.contains(event.target) &&
+            !menuButton.contains(event.target)
+        ) {
+            closeMenu();
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeMenu();
+    });
+}
 
 
     /* =========================================
