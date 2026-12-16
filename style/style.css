@@ -450,6 +450,7 @@ body::after {
   font-size: 14px;
   transition: .3s ease;
   margin-top: 5%;
+	  font-weight: 450;
 }
 .featured-content .secondary-button {
   margin-left: 2%;
@@ -547,6 +548,7 @@ body::after {
 .release-panel-top p {
   max-width: 420px;
   margin-top: 20px;
+	  margin-bottom: 20px;
   color: var(--muted);
   font-size: 15px;
   line-height: 24px;
@@ -780,7 +782,7 @@ body::after {
   color: var(--muted);
   font-size: 15px;
   line-height: 24px;
-  margin-bottom: 20px;
+  margin-bottom: 30px;
 }
 /* =========================================
    TOOLS SECTION
@@ -842,7 +844,7 @@ body::after {
   background: var(--soft);
   color: var(--muted);
   font-size: 19px;
-  font-weight: 500;
+  font-weight: 450;
   white-space: nowrap;
 }
 .category-pill small {

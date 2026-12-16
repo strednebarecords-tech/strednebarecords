@@ -1,0 +1,271 @@
+@charset "UTF-8";
+
+
+/* ========================================
+   LISTENING PAGE
+======================================== */
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background: #fff;
+}
+
+body {
+  min-height: 100svh;
+  color: var(--ink);
+}
+
+
+/* ========================================
+   PAGE LAYOUT
+======================================== */
+
+.streaming-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100svh;
+  padding: 30px 20px;
+  box-sizing: border-box;
+}
+
+
+/* ========================================
+   STREAMING CARD
+======================================== */
+
+.streaming-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+
+  width: min(100%, 390px);
+  max-height: none;
+  overflow: visible;
+
+  padding: 36px 32px 32px;
+
+  border: 1px solid rgba(23, 23, 21, 0.06);
+  border-radius: 20px;
+
+  background: #fff;
+  color: var(--ink);
+
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.045),
+    0 24px 70px rgba(0, 0, 0, 0.075);
+
+  opacity: 1;
+  transform: none;
+
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.streaming-panel::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* ========================================
+   COVER
+======================================== */
+
+.streaming-cover {
+  flex: 0 0 auto;
+  width: min(100%, 210px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 11px;
+  background: #e3e3e3;
+}
+
+.streaming-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* ========================================
+   TRACK INFORMATION
+======================================== */
+
+.streaming-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  text-align: center;
+}
+
+.streaming-band-name {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+
+.streaming-album-name {
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+}
+
+.streaming-subtitle {
+  color: #777;
+  font-size: 12px;
+}
+
+
+/* ========================================
+   STREAMING LINKS
+======================================== */
+
+.streaming-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.streaming-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.streaming-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 48px;
+  padding: 7px 14px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #e5e5e0;
+  border-radius: 99px;
+
+  background: #fff;
+  color: #19191b;
+
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  text-align: left;
+  text-decoration: none;
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.streaming-link:hover {
+  background: #f7f7f7;
+  border-color: #d5d5d5;
+  transform: translateY(-1px);
+}
+
+.streaming-link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.streaming-link .platform-logo {
+  flex: 0 0 auto;
+  width: 21px;
+  height: 21px;
+  object-fit: contain;
+}
+
+.streaming-link span:nth-child(2) {
+  flex: 1;
+}
+
+.streaming-link .platform-arrow {
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.8;
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+  .streaming-page {
+    padding: 24px 16px;
+  }
+
+  .streaming-panel {
+    width: 100%;
+    max-width: 390px;
+    padding: 32px 24px 26px;
+    gap: 18px;
+    border-radius: 17px;
+  }
+
+  .streaming-cover {
+    width: min(100%, 190px);
+  }
+
+  .streaming-band-name {
+    font-size: 19px;
+  }
+
+  .streaming-link {
+    min-height: 46px;
+    font-size: 13px;
+  }
+
+}
+
+
+/* ========================================
+   SMALL PHONES
+======================================== */
+
+@media (max-width: 380px) {
+
+  .streaming-page {
+    padding: 18px 12px;
+  }
+
+  .streaming-panel {
+    padding: 28px 19px 22px;
+    gap: 16px;
+  }
+
+  .streaming-cover {
+    width: min(100%, 170px);
+  }
+
+  .streaming-links {
+    gap: 7px;
+  }
+
+  .streaming-link {
+    min-height: 44px;
+    padding: 6px 12px;
+    gap: 10px;
+  }
+
+}
+
+
+
