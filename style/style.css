@@ -95,6 +95,7 @@ body::after {
   width: 25px;
   height: 25px;
   object-fit: contain;
+	border-radius: 5px;
 }
 .nav-links {
   display: flex;
@@ -1478,6 +1479,7 @@ body::after {
   width: 30px;
   height: 30px;
   object-fit: contain;
+	border-radius: 5px;
 }
 .footer-brand-name {
   display: inline-flex;
