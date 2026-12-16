@@ -1437,7 +1437,7 @@ body::after {
   align-items: center;
   flex-shrink: 0;
   gap: 8px;
-  color: var(--ink);
+  color: var(--muted);
   opacity: .55;
   font-size: 15px;
   font-weight: 600;
