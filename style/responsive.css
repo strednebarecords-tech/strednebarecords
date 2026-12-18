@@ -329,7 +329,7 @@ h3 {
     border-radius: 0 0 24px 24px;
 
     background: var(--bg);
-    box-shadow: 0 15px 35px rgba(10, 10, 10, .45);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .07);
   }
 
   .nav-links.active,
@@ -1830,3 +1830,5 @@ h3 {
     animation: none !important;
   }
 }
+
+

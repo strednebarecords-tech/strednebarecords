@@ -450,4 +450,24 @@ card.querySelector(".services-plan-switch")
 });
 
 
+function updateTheme() {
+    const hour = new Date().getHours();
+    const isDark = hour >= 20 || hour < 8;
+
+    document.getElementById("theme-style").href =
+        isDark ? "style/style-dark.css" : "style/style.css";
+
+    document.getElementById("theme-responsive").href =
+        isDark ? "style/responsive-dark.css" : "style/responsive.css";
+
+    document.querySelector('meta[name="theme-color"]').content =
+        isDark ? "#0a0a0a" : "#fafafa";
+}
+
+updateTheme();
+
+setInterval(updateTheme, 60000);
+
+	
+
 });
