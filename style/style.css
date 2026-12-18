@@ -66,6 +66,8 @@ body::before {
 body::after {
   right: max(var(--page-gutter), calc((95% - var(--width)) / 2));
 }
+
+
 .header {
   position: sticky;
   top: 0;
@@ -809,6 +811,8 @@ body::after {
   background: white;
   text-align: center;
 }
+
+
 .tools-card h2 {
   max-width: 650px;
   font-size: clamp(38px, 7.5vw, 56px);

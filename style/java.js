@@ -452,7 +452,7 @@ card.querySelector(".services-plan-switch")
 
 function updateTheme() {
     const hour = new Date().getHours();
-    const isDark = hour >= 20 || hour < 8;
+    const isDark = hour >= 20	 || hour < 8;
 
     document.getElementById("theme-style").href =
         isDark ? "style/style-dark.css" : "style/style.css";
