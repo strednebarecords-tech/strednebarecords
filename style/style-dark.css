@@ -427,7 +427,7 @@ body::after {
   color: #0a0a0a;
   font-size: 12px;
 }
-.featured-content h1 {
+.featured-content h2 {
   max-width: 850px;
   font-size: clamp(38px, 7.5vw, 56px);
   font-weight: 500;
@@ -1102,7 +1102,6 @@ body::after {
   position: relative;
   padding: 14px 13px 12px;
   border-radius: 11px;
-  background: ;
 }
 .services-offer-description strong {
   display: block;

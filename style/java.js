@@ -1,335 +1,187 @@
+/* Stredneba Records — independent, non-blocking page enhancements. */
+(() => {
+  "use strict";
 
-document.addEventListener("DOMContentLoaded", async () => {
+  function listenMedia(query, listener) {
+    if (query.addEventListener) query.addEventListener("change", listener);
+    else query.addListener(listener);
+  }
 
-   /* =========================================
-   MOBILE NAVIGATION
-========================================= */
+  function initTheme() {
+    const root = document.documentElement;
+    const base = document.getElementById("theme-style");
+    const responsive = document.getElementById("theme-responsive");
+    const meta = document.querySelector('meta[name="theme-color"]');
 
-const menuButton = document.getElementById("menuButton");
-const navLinks = document.getElementById("navLinks");
-
-function closeMenu() {
-    if (!menuButton || !navLinks) return;
-
-    navLinks.classList.remove("open");
-    menuButton.classList.remove("active");
-
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-label", "Open navigation");
-
-    document.body.classList.remove("menu-open");
-}
-
-if (menuButton && navLinks) {
-
-    menuButton.addEventListener("click", () => {
-        const isOpen = navLinks.classList.toggle("open");
-
-        menuButton.classList.toggle("active", isOpen);
-
-        menuButton.setAttribute("aria-expanded", String(isOpen));
-        menuButton.setAttribute(
-            "aria-label",
-            isOpen ? "Close navigation" : "Open navigation"
-        );
-
-        document.body.classList.toggle("menu-open", isOpen);
+    function updateTheme() {
+      const hour = new Date().getHours();
+      const dark = hour >= 20 || hour < 8;
+      const theme = dark ? "dark" : "light";
+      if (root.dataset.theme === theme) return;
+      base.setAttribute("href", dark ? "style/style-dark.css" : "style/style.css");
+      responsive.setAttribute("href", dark ? "style/responsive-dark.css" : "style/responsive.css");
+      meta.content = dark ? "#0a0a0a" : "#fafafa";
+      root.dataset.theme = theme;
+    }
+    updateTheme();
+    window.setInterval(updateTheme, 60000);
+    window.addEventListener("focus", updateTheme);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) updateTheme();
     });
+  }
 
-    navLinks.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", closeMenu);
-    });
-
+  function initNavigation() {
+    const button = document.getElementById("menuButton");
+    const links = document.getElementById("navLinks");
+    const mobile = window.matchMedia("(max-width: 850px)");
+    if (!button || !links) return;
+    function setOpen(open, returnFocus = false) {
+      links.classList.toggle("open", open);
+      button.classList.toggle("active", open);
+      button.setAttribute("aria-expanded", String(open));
+      button.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+      if (returnFocus) button.focus();
+    }
+    button.addEventListener("click", () => setOpen(!links.classList.contains("open")));
+    links.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setOpen(false)));
     document.addEventListener("click", event => {
-        if (
-            navLinks.classList.contains("open") &&
-            !navLinks.contains(event.target) &&
-            !menuButton.contains(event.target)
-        ) {
-            closeMenu();
-        }
+      if (links.classList.contains("open") && !links.contains(event.target) && !button.contains(event.target)) setOpen(false);
     });
-
     document.addEventListener("keydown", event => {
-        if (event.key === "Escape") closeMenu();
+      if (event.key === "Escape" && links.classList.contains("open")) setOpen(false, true);
     });
-}
+    listenMedia(mobile, () => setOpen(false));
+    setOpen(false);
+    document.documentElement.classList.add("nav-ready");
+  }
 
-
-    /* =========================================
-       CURRENT YEAR
-    ========================================= */
-
-    const year = document.getElementById("year");
-
-    if (year) {
-        year.textContent = new Date().getFullYear();
+  function initMarquee(trackSelector, groupId, durationProperty) {
+    const track = document.querySelector(trackSelector);
+    const group = document.getElementById(groupId);
+    if (!track || !group) return;
+    const copy = group.cloneNode(true);
+    copy.removeAttribute("id");
+    copy.classList.add("clone");
+    copy.setAttribute("aria-hidden", "true");
+    track.appendChild(copy);
+    function measure() {
+      const width = group.getBoundingClientRect().width;
+      if (width > 0) track.style.setProperty(durationProperty, Math.max(12, width / 35) + "s");
     }
+    if ("ResizeObserver" in window) new ResizeObserver(measure).observe(group);
+    else window.addEventListener("resize", measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    track.classList.add("marquee-ready");
+    measure();
+  }
 
+  function initCatalogue() {
+    const grid = document.getElementById("catalogueGrid");
+    const archive = document.querySelector(".release-grid-archive");
+    const accordion = document.querySelector(".release-accordion");
+    const controls = document.querySelector(".catalogue-controls");
+    if (!grid || !archive || !accordion || !controls) return;
+    const archiveCards = Array.from(archive.children);
+    const prev = controls.querySelector(".catalogue-prev");
+    const next = controls.querySelector(".catalogue-next");
+    const position = controls.querySelector(".catalogue-position");
+    const mobile = window.matchMedia("(max-width: 700px)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let desktopOpen = accordion.open;
+    let isMobile = false;
 
-    /* =========================================
-       SCROLL REVEAL
-    ========================================= */
+    const cards = () => Array.from(grid.children).filter(el => el.classList.contains("release-card"));
+    const offset = card => card.getBoundingClientRect().left - grid.getBoundingClientRect().left + grid.scrollLeft;
+    const maxScroll = () => Math.max(0, grid.scrollWidth - grid.clientWidth);
 
-    if ("IntersectionObserver" in window) {
-
-        const revealObserver = new IntersectionObserver(
-            (entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("visible");
-                        observer.unobserve(entry.target);
-                    }
-                });
-            },
-            {
-                threshold: 0.12,
-                rootMargin: "0px 0px -30px 0px"
-            }
-        );
-
-        document.querySelectorAll(".reveal").forEach(element => {
-            revealObserver.observe(element);
-        });
-
-    } else {
-        document.querySelectorAll(".reveal").forEach(element => {
-            element.classList.add("visible");
-        });
+    function currentIndex() {
+      const items = cards();
+      if (maxScroll() > 0 && grid.scrollLeft >= maxScroll() - 3) return items.length - 1;
+      return items.reduce((best, item, i) => Math.abs(offset(item) - grid.scrollLeft) < Math.abs(offset(items[best]) - grid.scrollLeft) ? i : best, 0);
     }
-
-
-    /* =========================================
-       DISTRIBUTION MARQUEE — HERO
-    ========================================= */
-
-    const platforms = [
-        { name: "Spotify", icon: "spotify" },
-        { name: "Apple Music", icon: "applemusic" },
-        { name: "YouTube Music", icon: "youtubemusic" },
-        { name: "Amazon Music", icon: "amazonmusic" },
-        { name: "Deezer", icon: "deezer" },
-        { name: "TIDAL", icon: "tidal" },
-        { name: "Bandcamp", icon: "bandcamp" },
-        { name: "TikTok", icon: "tiktok" },
-        { name: "Instagram", icon: "instagram" },
-        { name: "YouTube", icon: "youtube" },
-        { name: "Facebook", icon: "facebook" },
-        { name: "Audiomack", icon: "audiomack" },
-        { name: "Pandora", icon: "pandora" },
-        { name: "iHeartRadio", icon: "iheartradio" }
-    ];
-
-    const track = document.querySelector(".distribution-track");
-    const logoContainer = document.getElementById("distributionLogos");
-
-    if (track && logoContainer) {
-
-        platforms.forEach(platform => {
-
-            const item = document.createElement("div");
-            item.className = "distribution-logo";
-
-            const icon = document.createElement("iconify-icon");
-            icon.setAttribute("icon", `simple-icons:${platform.icon}`);
-            icon.setAttribute("aria-hidden", "true");
-
-            const name = document.createElement("span");
-            name.textContent = platform.name;
-
-            item.append(icon, name);
-            logoContainer.appendChild(item);
-
-        });
-
-        await document.fonts.ready;
-        await new Promise(resolve => requestAnimationFrame(resolve));
-
-        const clone = logoContainer.cloneNode(true);
-
-        clone.removeAttribute("id");
-        clone.classList.add("clone");
-        clone.setAttribute("aria-hidden", "true");
-
-        track.appendChild(clone);
-
-        const sequenceWidth = logoContainer.getBoundingClientRect().width;
-        const duration = sequenceWidth / 35;
-
-        track.style.setProperty(
-            "--marquee-duration",
-            `${duration}s`
-        );
+    function updateControls() {
+      if (!isMobile) return;
+      const index = currentIndex();
+      const label = (index + 1) + " / " + cards().length;
+      if (position.textContent !== label) position.textContent = label;
+      prev.disabled = grid.scrollLeft <= 3;
+      next.disabled = grid.scrollLeft >= maxScroll() - 3;
     }
+    let scrollTimer;
+    grid.addEventListener("scroll", () => {
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(updateControls, 100);
+    }, { passive: true });
 
-
-    /* =========================================
-       FOOTER DISTRIBUTION MARQUEE
-    ========================================= */
-
-    const footerPlatforms = [
-        { name: "Spotify", icon: "spotify" },
-        { name: "Apple Music", icon: "applemusic" },
-        { name: "YouTube Music", icon: "youtubemusic" },
-        { name: "Amazon Music", icon: "amazonmusic" },
-        { name: "Deezer", icon: "deezer" },
-        { name: "TIDAL", icon: "tidal" },
-        { name: "Bandcamp", icon: "bandcamp" },
-        { name: "TikTok", icon: "tiktok" },
-        { name: "Instagram", icon: "instagram" },
-        { name: "YouTube", icon: "youtube" },
-        { name: "Facebook", icon: "facebook" },
-        { name: "Audiomack", icon: "audiomack" },
-        { name: "Pandora", icon: "pandora" },
-        { name: "iHeartRadio", icon: "iheartradio" }
-    ];
-
-    const footerTrack = document.querySelector(".footer-marquee-track");
-    const footerLogoContainer = document.getElementById("footerDistributionLogos");
-
-    if (footerTrack && footerLogoContainer) {
-
-        footerPlatforms.forEach(platform => {
-
-            const item = document.createElement("div");
-            item.className = "footer-marquee-logo";
-
-            const icon = document.createElement("iconify-icon");
-            icon.setAttribute("icon", `simple-icons:${platform.icon}`);
-            icon.setAttribute("aria-hidden", "true");
-
-            const name = document.createElement("span");
-            name.textContent = platform.name;
-
-            item.append(icon, name);
-            footerLogoContainer.appendChild(item);
-
-        });
-
-        await document.fonts.ready;
-        await new Promise(resolve => requestAnimationFrame(resolve));
-
-        const footerClone = footerLogoContainer.cloneNode(true);
-
-        footerClone.removeAttribute("id");
-        footerClone.classList.add("clone");
-        footerClone.setAttribute("aria-hidden", "true");
-
-        footerTrack.appendChild(footerClone);
-
-        const footerSequenceWidth = footerLogoContainer.getBoundingClientRect().width;
-        const footerDuration = footerSequenceWidth / 35;
-
-        footerTrack.style.setProperty(
-            "--footer-marquee-duration",
-            `${footerDuration}s`
-        );
+    function goTo(index) {
+      const items = cards();
+      const target = items[Math.max(0, Math.min(index, items.length - 1))];
+      if (!target) return;
+      grid.scrollTo({ left: Math.min(maxScroll(), offset(target)), behavior: reduced.matches ? "auto" : "smooth" });
     }
-
-
-    /* =========================================
-       RELEASES — RESPONSIVE CARD REORDERING
-    ========================================= */
-
-    const releaseGrid = document.querySelector(
-        ".release-grid:not(.release-grid-archive)"
-    );
-
-    const archiveGrid = document.querySelector(".release-grid-archive");
-
-    if (releaseGrid && archiveGrid) {
-
-        const archiveCards = Array.from(archiveGrid.children)
-            .filter(element => element.classList.contains("release-card"));
-
-        const releaseMedia = window.matchMedia("(max-width: 700px)");
-
-        function updateReleaseLayout() {
-
-            if (releaseMedia.matches) {
-
-                archiveCards.forEach(card => {
-                    card.style.opacity = "1";
-                    card.style.transform = "none";
-                    card.style.animation = "none";
-
-                    releaseGrid.appendChild(card);
-                });
-
-            } else {
-
-                archiveCards.forEach(card => {
-                    card.style.removeProperty("opacity");
-                    card.style.removeProperty("transform");
-                    card.style.removeProperty("animation");
-
-                    archiveGrid.appendChild(card);
-                });
-
-            }
-        }
-
-        updateReleaseLayout();
-
-        if (releaseMedia.addEventListener) {
-            releaseMedia.addEventListener("change", updateReleaseLayout);
-        } else {
-            releaseMedia.addListener(updateReleaseLayout);
-        }
-    }
-
-
-    /* =========================================
-       RELEASE ARCHIVE — RESPONSIVE ACCORDION
-    ========================================= */
-
-    const releaseAccordion = document.querySelector(".release-accordion");
-
-    if (releaseAccordion) {
-
-        const releaseMedia = window.matchMedia("(max-width: 700px)");
-
-        const updateReleaseAccordion = () => {
-            releaseAccordion.open = releaseMedia.matches;
-        };
-
-        updateReleaseAccordion();
-
-        if (releaseMedia.addEventListener) {
-            releaseMedia.addEventListener("change", updateReleaseAccordion);
-        } else {
-            releaseMedia.addListener(updateReleaseAccordion);
-        }
-    }
-
-});
-
-
-/* =========================================
-   FAQ ACCORDION
-========================================= */
-
-document.querySelectorAll(".faq-item").forEach(item => {
-
-    const question = item.querySelector(".faq-question");
-
-    if (!question) return;
-
-    question.addEventListener("click", () => {
-
-        const isOpen = item.classList.contains("active");
-
-        item.classList.toggle("active", !isOpen);
-        question.setAttribute("aria-expanded", String(!isOpen));
-
+    prev.addEventListener("click", () => goTo(currentIndex() - 1));
+    next.addEventListener("click", () => goTo(currentIndex() + 1));
+    grid.addEventListener("keydown", event => {
+      if (!isMobile || event.target !== grid) return;
+      const indexes = { ArrowLeft: currentIndex() - 1, ArrowRight: currentIndex() + 1, Home: 0, End: cards().length - 1 };
+      if (Object.prototype.hasOwnProperty.call(indexes, event.key)) {
+        event.preventDefault();
+        goTo(indexes[event.key]);
+      }
     });
-	
-	
-document.addEventListener("DOMContentLoaded", () => {
-  const card = document.querySelector(".services-offer-card");
+    function updateLayout() {
+      if (mobile.matches) {
+        if (!isMobile) desktopOpen = accordion.open;
+        archiveCards.forEach(card => grid.appendChild(card));
+        grid.tabIndex = 0;
+        grid.setAttribute("role", "region");
+        grid.setAttribute("aria-label", "Music releases. Use left and right arrow keys to browse.");
+        controls.hidden = false;
+        isMobile = true;
+      } else {
+        archiveCards.forEach(card => archive.appendChild(card));
+        accordion.open = desktopOpen;
+        grid.removeAttribute("tabindex");
+        grid.removeAttribute("role");
+        grid.setAttribute("aria-label", "Music releases");
+        controls.hidden = true;
+        isMobile = false;
+        grid.scrollLeft = 0;
+      }
+      requestAnimationFrame(updateControls);
+    }
+    accordion.addEventListener("toggle", () => {
+      if (!isMobile) {
+        desktopOpen = accordion.open;
+        accordion.querySelector("summary span").textContent = accordion.open ? "Show fewer releases" : "View all releases";
+      }
+    });
+    updateLayout();
+    document.documentElement.classList.add("catalogue-ready");
+    listenMedia(mobile, updateLayout);
+    if ("ResizeObserver" in window) new ResizeObserver(updateControls).observe(grid);
+    else window.addEventListener("resize", updateControls);
+  }
 
-  if (!card) return;
+  function initFAQ() {
+    document.querySelectorAll(".faq-item").forEach(item => {
+      const question = item.querySelector(".faq-question");
+      const answer = item.querySelector(".faq-answer");
+      if (!question || !answer) return;
+      answer.setAttribute("aria-hidden", "true");
+      question.addEventListener("click", () => {
+        const open = item.classList.toggle("active");
+        question.setAttribute("aria-expanded", String(open));
+        answer.setAttribute("aria-hidden", String(!open));
+      });
+    });
+    document.documentElement.classList.add("faq-ready");
+  }
 
+  function initPricing() {
+    const card = document.querySelector(".services-offer-card");
+    if (!card) return;
   const plans = {
     essential: {
       price: "€120",
@@ -392,82 +244,67 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  const buttons = card.querySelectorAll(".services-plan-option");
-  const price = card.querySelector(".services-price-value");
-  const period = card.querySelector(".services-period");
-  const caption = card.querySelector(".services-price-caption");
-  const title = card.querySelector(".services-plan-title");
-  const subtitle = card.querySelector(".services-plan-subtitle");
-  const progress = card.querySelector(".services-progress span");
-  const includes = card.querySelector(".services-offer-includes");
-  const terms = card.querySelector(".services-offer-terms");
-  const contact = card.querySelector(".services-offer-button");
+    const buttons = Array.from(card.querySelectorAll(".services-plan-option"));
+    const price = card.querySelector(".services-price-value");
+    const period = card.querySelector(".services-period");
+    const caption = card.querySelector(".services-price-caption");
+    const title = card.querySelector(".services-plan-title");
+    const subtitle = card.querySelector(".services-plan-subtitle");
+    const progress = card.querySelector(".services-progress span");
+    const includes = card.querySelector(".services-offer-includes");
+    const terms = card.querySelector(".services-offer-terms");
+    const contact = card.querySelector(".services-offer-button");
 
-  function selectPlan(planName) {
-    const plan = plans[planName];
+    function selectPlan(name) {
+      const plan = plans[name];
+      if (!plan) return;
+      const index = buttons.findIndex(button => button.dataset.plan === name);
+      card.querySelector(".services-plan-switch").style.setProperty("--active-index", index);
+      buttons.forEach(button => {
+        const selected = button.dataset.plan === name;
+        button.classList.toggle("is-active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+      price.textContent = plan.price;
+      period.textContent = plan.period;
+      caption.textContent = plan.caption;
+      title.textContent = plan.title;
+      subtitle.textContent = plan.subtitle;
+      progress.style.width = plan.progress;
+      terms.textContent = plan.terms;
 
-    if (!plan) return;
-	  
-	  const planIndex = ["essential", "studio", "complete"].indexOf(planName);
-card.querySelector(".services-plan-switch")
-    .style.setProperty("--active-index", planIndex);
-
+      const items = plan.features.map(feature => {
+        const row = document.createElement("div");
+        row.className = "services-offer-item";
+        const mark = document.createElement("span");
+        mark.className = "services-check";
+        mark.setAttribute("aria-hidden", "true");
+        const label = document.createElement("span");
+        label.textContent = feature;
+        row.append(mark, label);
+        return row;
+      });
+      includes.replaceChildren(...items);
+      contact.textContent = plan.button;
+      contact.href = "mailto:strednebarecords@gmail.com?subject=" + encodeURIComponent(plan.subject);
+    }
     buttons.forEach(button => {
-      const selected = button.dataset.plan === planName;
-
-      button.classList.toggle("is-active", selected);
-      button.setAttribute("aria-pressed", String(selected));
+      button.addEventListener("click", () => selectPlan(button.dataset.plan));
     });
-
-    price.textContent = plan.price;
-    period.textContent = plan.period;
-    caption.textContent = plan.caption;
-    title.textContent = plan.title;
-    subtitle.textContent = plan.subtitle;
-    progress.style.width = plan.progress;
-    terms.textContent = plan.terms;
-
-    includes.innerHTML = plan.features.map(feature => `
-      <div class="services-offer-item">
-        <span class="services-check"></span>
-        <span>${feature}</span>
-      </div>
-    `).join("");
-
-    contact.textContent = plan.button;
-    contact.href =
-      "mailto:strednebarecords@gmail.com?subject=" +
-      encodeURIComponent(plan.subject);
+    selectPlan("complete");
+    document.documentElement.classList.add("pricing-ready");
   }
 
-  buttons.forEach(button => {
-    button.addEventListener("click", () => {
-      selectPlan(button.dataset.plan);
-    });
-  });
-
-  selectPlan("complete");
-});
-
-
-function updateTheme() {
-    const hour = new Date().getHours();
-    const isDark = hour >= 20	 || hour < 8;
-
-    document.getElementById("theme-style").href =
-        isDark ? "style/style-dark.css" : "style/style.css";
-
-    document.getElementById("theme-responsive").href =
-        isDark ? "style/responsive-dark.css" : "style/responsive.css";
-
-    document.querySelector('meta[name="theme-color"]').content =
-        isDark ? "#0a0a0a" : "#fafafa";
-}
-
-updateTheme();
-
-setInterval(updateTheme, 60000);
-
-	
-
-});
+  // Each enhancement runs once, independently of externally hosted fonts and icons.
+  function init() {
+    initTheme();
+    initNavigation();
+    initCatalogue();
+    initFAQ();
+    initPricing();
+    initMarquee(".distribution-track", "distributionLogos", "--marquee-duration");
+    initMarquee(".footer-marquee-track", "footerDistributionLogos", "--footer-marquee-duration");
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+  else init();
+})();

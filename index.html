@@ -15,6 +15,21 @@
 <link rel="manifest" href="images/logo/favicon/site.webmanifest">
 <link id="theme-style" rel="stylesheet" href="style/style.css">
 <link id="theme-responsive" rel="stylesheet" href="style/responsive.css">
+<script>
+  (function () {
+    const hour = new Date().getHours();
+    if (hour >= 20 || hour < 8) {
+      document.documentElement.dataset.theme = "dark";
+      document.getElementById("theme-style").setAttribute("href", "style/style-dark.css");
+      document.getElementById("theme-responsive").setAttribute("href", "style/responsive-dark.css");
+      document.querySelector('meta[name="theme-color"]').content = "#0a0a0a";
+    } else {
+      document.documentElement.dataset.theme = "light";
+      document.querySelector('meta[name="theme-color"]').content = "#fafafa";
+    }
+  }());
+</script>
+<link rel="stylesheet" href="style/finish.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -164,8 +179,8 @@
 </head>
 <body>
 <header class="header">
-  <nav class="nav"> <a href="index.html" class="brand"> <img src="images/logo/logo.svg" alt="Strendneba Records - Logo"></a>
-    <div class="nav-links" id="navLinks"><a href="#about">The label</a> <a href="#releases">Catalogue</a> <a href="#faq">FAQ</a> <a href="#services">Pricing</a> <a href="https://tr.ee/xnDOMq3lfQ" class="nav-button" target="_blank" rel="noopener noreferrer">
+  <nav class="nav" aria-label="Main navigation"> <a href="index.html" class="brand"> <img src="images/logo/logo.svg" alt="Stredneba Records - Logo"></a>
+    <div class="nav-links" id="navLinks"><a href="#about">The label</a> <a href="#releases">Catalogue</a> <a href="#faq">FAQ</a> <a href="#services">Pricing</a> <a href="https://tr.ee/_IXhhaej09" class="nav-button" target="_blank" rel="noopener noreferrer">
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-waveform">
         <path stroke="none" d="M0 0h24v24H0z" fill="none" />
         <path d="M4 10.5v3" />
@@ -177,6 +192,8 @@
       Latest release </a> </div>
  <button id="menuButton"
         class="menu-toggle"
+        type="button"
+        aria-controls="navLinks"
         aria-label="Open navigation"
         aria-expanded="false">
     <span></span>
@@ -185,7 +202,7 @@
   </nav>
 </header>
 <main>
-  <section class="hero container rgba(0, 0, 0, .07)">
+  <section class="hero container">
     <div class="margin">
       <h1> Where music, creativity and independent thinking meet </h1>
       <p class="hero-description"> Bringing independent artists and creative minds together to create, produce and release original music. </p>
@@ -198,25 +215,40 @@
     <div class="distribution">
       <div class="distribution-marquee">
         <div class="distribution-track">
-          <div class="distribution-logos" id="distributionLogos"></div>
+          <div class="distribution-logos" id="distributionLogos">
+            <div class="distribution-logo"><iconify-icon icon="simple-icons:spotify" aria-hidden="true"></iconify-icon><span>Spotify</span></div>
+            <div class="distribution-logo"><iconify-icon icon="simple-icons:applemusic" aria-hidden="true"></iconify-icon><span>Apple Music</span></div>
+            <div class="distribution-logo"><iconify-icon icon="simple-icons:youtubemusic" aria-hidden="true"></iconify-icon><span>YouTube Music</span></div>
+            <div class="distribution-logo"><iconify-icon icon="simple-icons:amazonmusic" aria-hidden="true"></iconify-icon><span>Amazon Music</span></div>
+            <div class="distribution-logo"><iconify-icon icon="simple-icons:deezer" aria-hidden="true"></iconify-icon><span>Deezer</span></div>
+            <div class="distribution-logo"><iconify-icon icon="simple-icons:tidal" aria-hidden="true"></iconify-icon><span>TIDAL</span></div>
+            <div class="distribution-logo"><iconify-icon icon="simple-icons:bandcamp" aria-hidden="true"></iconify-icon><span>Bandcamp</span></div>
+            <div class="distribution-logo"><iconify-icon icon="simple-icons:tiktok" aria-hidden="true"></iconify-icon><span>TikTok</span></div>
+            <div class="distribution-logo"><iconify-icon icon="simple-icons:instagram" aria-hidden="true"></iconify-icon><span>Instagram</span></div>
+            <div class="distribution-logo"><iconify-icon icon="simple-icons:youtube" aria-hidden="true"></iconify-icon><span>YouTube</span></div>
+            <div class="distribution-logo"><iconify-icon icon="simple-icons:facebook" aria-hidden="true"></iconify-icon><span>Facebook</span></div>
+            <div class="distribution-logo"><iconify-icon icon="simple-icons:audiomack" aria-hidden="true"></iconify-icon><span>Audiomack</span></div>
+            <div class="distribution-logo"><iconify-icon icon="simple-icons:pandora" aria-hidden="true"></iconify-icon><span>Pandora</span></div>
+            <div class="distribution-logo"><iconify-icon icon="simple-icons:iheartradio" aria-hidden="true"></iconify-icon><span>iHeartRadio</span></div>
+          </div>
         </div>
       </div>
     </div>
   </section>
   <div class="border">
-    <section class="featured rgba(0, 0, 0, .07)">
+    <section class="featured">
       <div class="featured-inner"> <a href="https://tr.ee/_IXhhaej09"
        class="featured-art"
        target="_blank"
        rel="noopener noreferrer"> <img
         src="images/covers/Little_Thomas_Official_Cover.jpg"
         alt="Little Thomas by Midheaven"
-      > </a>
+       width="1000" height="1000" decoding="async" fetchpriority="high"> </a>
         <div class="featured-content">
           <div class="featured-meta"><span class="meta-pill-active">2027</span><span class="meta-pill">Midheaven</span><span class="meta-pill">Single</span> </div>
-          <h1>Little Thomas</h1>
+          <h2>Little Thomas</h2>
           <p>Latest single by Midheaven about unconditional love and the reassurance of knowing that someone will always be there for you. Written as a baptism gift for the lead singer's nephew, it carries a message meant to grow alongside him: whatever life brings, he'll always be loved. Recorded across a theatre and home studios, the track blends orchestral arrangements, layered harmonies and mellow rock, entirely independently produced.</p>
-          <a href="https://midheavenband.github.io"
+          <a href="https://tr.ee/_IXhhaej09"
          class="primary-button"
          target="_blank"
          rel="noopener noreferrer"> Listen </a> <a href="https://midheavenband.github.io/la-cd.html"
@@ -225,7 +257,7 @@
          rel="noopener noreferrer"> Buy </a> </div>
       </div>
     </section>
-    <section class="info-strip rgba(0, 0, 0, .07)" id="about">
+    <section class="info-strip" id="about">
       <div class="info-item">
         <div class="info-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -257,7 +289,7 @@
       </div>
     </section>
     <section class="about-section container">
-      <div class="about-panel rgba(0, 0, 0, .07)">
+      <div class="about-panel">
         <div class="about-layout">
           <div class="about-main">
             <h2> A home for music that deserves to exist </h2>
@@ -267,7 +299,7 @@
               their work find its audience while protecting what
               makes each project its own. </p>
           </div>
-          <img src="images/Careers-1-1024x732.jpg" alt="Sky"> </div>
+          <img src="images/Careers-1-1024x732.jpg" alt="Sky" width="1024" height="683" decoding="async" loading="lazy"> </div>
       </div>
     </section>
     <section class="tools-sections container">
@@ -279,11 +311,11 @@
       <div class="tools-card">
         <h2>Your music everywhere it belongs</h2>
         <p> We help independent music reach listeners around the world. Through digital distribution, releases find their way to the platforms people use every day - from Spotify and Apple Music to YouTube Music, Deezer and beyond. </p>
-        <div class="platform-icons" id="platformIcons"> <img src="images/platforms/platforms_0002_Spotify-ec7f65f2f7_page_01.png" alt="Spotify"> <img src="images/platforms/platforms_0005_Apple_Music_TpGLloa1oC_icns-b72d2a277d_page_01.png" alt="Apple Music"> <img src="images/platforms/platforms_0006_Amazon_Music_Dark_macOS_27-1b754b8083_page_01.png" alt="Amazon Music"> <img src="images/platforms/platforms_0001_Tidal_sf5TuWCNyL_icns-1cbaa3c174_page_01.png" alt="Tidal"><img src="images/platforms/Bandcamp-04b38c63f5.jpg.png" alt="Bandcamp"> <img src="images/platforms/platforms_0000_Layer-3.png" alt="YouTube Music"> <img src="images/platforms/platforms_0003_Layer-2.png" alt="Pandora"> <img src="images/platforms/platforms_0004_Layer-1.png" alt="Deezer"> </div>
+        <div class="platform-icons" id="platformIcons"> <img src="images/platforms/platforms_0002_Spotify-ec7f65f2f7_page_01.png" alt="Spotify" width="1000" height="1000" decoding="async" loading="lazy"> <img src="images/platforms/platforms_0005_Apple_Music_TpGLloa1oC_icns-b72d2a277d_page_01.png" alt="Apple Music" width="1000" height="1000" decoding="async" loading="lazy"> <img src="images/platforms/platforms_0006_Amazon_Music_Dark_macOS_27-1b754b8083_page_01.png" alt="Amazon Music" width="1000" height="1000" decoding="async" loading="lazy"> <img src="images/platforms/platforms_0001_Tidal_sf5TuWCNyL_icns-1cbaa3c174_page_01.png" alt="Tidal" width="1000" height="1000" decoding="async" loading="lazy"><img src="images/platforms/Bandcamp-04b38c63f5.jpg.png" alt="Bandcamp" width="1000" height="1000" decoding="async" loading="lazy"> <img src="images/platforms/platforms_0000_Layer-3.png" alt="YouTube Music" width="1000" height="1000" decoding="async" loading="lazy"> <img src="images/platforms/platforms_0003_Layer-2.png" alt="Pandora" width="1000" height="1000" decoding="async" loading="lazy"> <img src="images/platforms/platforms_0004_Layer-1.png" alt="Deezer" width="1000" height="1000" decoding="async" loading="lazy"> </div>
       </div>
     </section>
     <section class="section releases-section container" id="releases">
-      <div class="release-panel rgba(0, 0, 0, .07)">
+      <div class="release-panel">
         <div class="release-panel-top">
           <div>
             <h2>Out in the world</h2>
@@ -292,8 +324,8 @@
               music and creative work. </p>
           </div>
         </div>
-        <div class="release-grid">
-          <article class="release-card"> <a class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/covers/Little_Thomas_Official_Cover.jpg" alt="Little Thomas by Midheaven" loading="lazy"> </a>
+        <div class="release-grid" id="catalogueGrid" aria-label="Music releases">
+          <article class="release-card"> <a href="https://tr.ee/_IXhhaej09" class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/covers/Little_Thomas_Official_Cover.jpg" alt="Little Thomas by Midheaven" loading="lazy" width="1000" height="1000" decoding="async"> </a>
             <div class="release-details">
               <div class="release-meta"> <span>Single · 2027</span> <span>STR-09-S</span> </div>
               <div class="release-title">
@@ -304,7 +336,7 @@
               </div>
             </div>
           </article>
-          <article class="release-card"> <a class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/covers/laarr-cover.jpg" alt="Live at the Radio Rapes by Midheaven" loading="lazy"> </a>
+          <article class="release-card"> <a href="https://midheavenband.github.io/la-cd.html" class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/covers/laarr-cover.jpg" alt="Live at the Radio Rapes by Midheaven" loading="lazy" width="600" height="600" decoding="async"> </a>
             <div class="release-details">
               <div class="release-meta"> <span>Live album · 2026</span> <span>STR-02-A</span> </div>
               <div class="release-title">
@@ -315,7 +347,7 @@
               </div>
             </div>
           </article>
-          <article class="release-card"> <a  class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/covers/R-37944717-1784705625-1985.jpg" alt="Detective original theatre soundtrack" loading="lazy"> </a>
+          <article class="release-card"> <a href="https://www.discogs.com/release/37944717" class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/covers/R-37944717-1784705625-1985.jpg" alt="Detective original theatre soundtrack" loading="lazy" width="600" height="600" decoding="async"> </a>
             <div class="release-details">
               <div class="release-meta"> <span>Soundtrack · 2026</span> <span>STR-08-S</span> </div>
               <div class="release-title">
@@ -334,7 +366,7 @@
                 </svg>
               </summary>
               <div class="release-grid release-grid-archive">
-                <article class="release-card"> <a class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/covers/R-37508640-1782053111-5762.jpg" alt="Good To Be Here EP by Midheaven" loading="lazy"> </a>
+                <article class="release-card"> <a href="https://www.discogs.com/release/37508640" class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/covers/R-37508640-1782053111-5762.jpg" alt="Good To Be Here EP by Midheaven" loading="lazy" width="600" height="600" decoding="async"> </a>
                   <div class="release-details">
                     <div class="release-meta"><span>EP · 2026</span><span>STR-04-EP</span></div>
                     <div class="release-title">
@@ -345,7 +377,7 @@
                     </div>
                   </div>
                 </article>
-                <article class="release-card"> <a  class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/releases/R-37508694-1780350462-3899.jpg" alt="Dance With Somebody New by Midheaven" loading="lazy"> </a>
+                <article class="release-card"> <a href="https://www.discogs.com/release/37508694" class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/releases/R-37508694-1780350462-3899.jpg" alt="Dance With Somebody New by Midheaven" loading="lazy" width="600" height="600" decoding="async"> </a>
                   <div class="release-details">
                     <div class="release-meta"><span>Single · 2026</span><span>STR-07-S</span></div>
                     <div class="release-title">
@@ -356,7 +388,7 @@
                     </div>
                   </div>
                 </article>
-                <article class="release-card"> <a class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/releases/R-37150968-1777414025-7815.jpg" alt="Place With a Cave Inside by Midheaven" loading="lazy"> </a>
+                <article class="release-card"> <a href="https://www.discogs.com/release/37150968" class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/releases/R-37150968-1777414025-7815.jpg" alt="Place With a Cave Inside by Midheaven" loading="lazy" width="600" height="600" decoding="async"> </a>
                   <div class="release-details">
                     <div class="release-meta"><span>Single · 2026</span><span>STR-06-S</span></div>
                     <div class="release-title">
@@ -367,7 +399,7 @@
                     </div>
                   </div>
                 </article>
-                <article class="release-card"> <a  class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/releases/R-37152795-1776954923-7074.jpg" alt="Adults Are Definitely Very Weird soundtrack" loading="lazy"> </a>
+                <article class="release-card"> <a href="https://www.discogs.com/release/37152795" class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/releases/R-37152795-1776954923-7074.jpg" alt="Adults Are Definitely Very Weird soundtrack" loading="lazy" width="600" height="600" decoding="async"> </a>
                   <div class="release-details">
                     <div class="release-meta"><span>EP · 2026</span><span>STR-03-EP</span></div>
                     <div class="release-title">
@@ -378,7 +410,7 @@
                     </div>
                   </div>
                 </article>
-                <article class="release-card"> <a  class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/releases/R-37047690-1776425141-2977.jpg" alt="Meadow by Jakub Hudaček" loading="lazy"> </a>
+                <article class="release-card"> <a href="https://www.discogs.com/release/37047690" class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/releases/R-37047690-1776425141-2977.jpg" alt="Meadow by Jakub Hudaček" loading="lazy" width="600" height="600" decoding="async"> </a>
                   <div class="release-details">
                     <div class="release-meta"><span>Single · 2026</span><span>STR-05-S</span></div>
                     <div class="release-title">
@@ -389,7 +421,7 @@
                     </div>
                   </div>
                 </article>
-                <article class="release-card"> <a class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/releases/R-36412000-1770294008-8201.jpg" alt="Not That Far Away by Midheaven" loading="lazy"> </a>
+                <article class="release-card"> <a href="https://www.discogs.com/release/36412000" class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/releases/R-36412000-1770294008-8201.jpg" alt="Not That Far Away by Midheaven" loading="lazy" width="600" height="600" decoding="async"> </a>
                   <div class="release-details">
                     <div class="release-meta"><span>Album · 2026</span><span>STR-01-A</span></div>
                     <div class="release-title">
@@ -400,7 +432,7 @@
                     </div>
                   </div>
                 </article>
-                <article class="release-card"> <a class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/releases/R-36873310-1776011857-3733.jpg" alt="Trust by Midheaven" loading="lazy"> </a>
+                <article class="release-card"> <a href="https://www.discogs.com/release/36873310" class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/releases/R-36873310-1776011857-3733.jpg" alt="Trust by Midheaven" loading="lazy" width="600" height="600" decoding="async"> </a>
                   <div class="release-details">
                     <div class="release-meta"><span>Single · 2026</span><span>STR-04-S</span></div>
                     <div class="release-title">
@@ -411,7 +443,7 @@
                     </div>
                   </div>
                 </article>
-                <article class="release-card"> <a class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/releases/R-36798013-1773743588-7833.jpg" alt="Glories Streaming from Heaven Instrumental by Midheaven" loading="lazy"> </a>
+                <article class="release-card"> <a href="https://www.discogs.com/release/36798013" class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/releases/R-36798013-1773743588-7833.jpg" alt="Glories Streaming from Heaven Instrumental by Midheaven" loading="lazy" width="600" height="600" decoding="async"> </a>
                   <div class="release-details">
                     <div class="release-meta"><span>EP · 2025</span><span>STR-02-EP</span></div>
                     <div class="release-title">
@@ -422,7 +454,7 @@
                     </div>
                   </div>
                 </article>
-                <article class="release-card"> <a class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/releases/R-36330946-1769519303-7177.jpg" alt="Glories Streaming from Heaven by Midheaven" loading="lazy"> </a>
+                <article class="release-card"> <a href="https://www.discogs.com/release/36330946" class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/releases/R-36330946-1769519303-7177.jpg" alt="Glories Streaming from Heaven by Midheaven" loading="lazy" width="600" height="600" decoding="async"> </a>
                   <div class="release-details">
                     <div class="release-meta"><span>EP · 2025</span><span>STR-01-EP</span></div>
                     <div class="release-title">
@@ -433,7 +465,7 @@
                     </div>
                   </div>
                 </article>
-                <article class="release-card"> <a class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/releases/R-37152942-1776955754-4047.jpg" alt="At Least Not Today by Midheaven" loading="lazy"> </a>
+                <article class="release-card"> <a href="https://www.discogs.com/release/37152942" class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/releases/R-37152942-1776955754-4047.jpg" alt="At Least Not Today by Midheaven" loading="lazy" width="600" height="600" decoding="async"> </a>
                   <div class="release-details">
                     <div class="release-meta"><span>Single · 2025</span><span>STR-03-S</span></div>
                     <div class="release-title">
@@ -444,7 +476,7 @@
                     </div>
                   </div>
                 </article>
-                <article class="release-card"> <a class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/releases/R-37083123-1776351278-5755.jpg" alt="Stairs You Have To Climb Instrumental by Midheaven" loading="lazy"> </a>
+                <article class="release-card"> <a href="https://www.discogs.com/release/37083123" class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/releases/R-37083123-1776351278-5755.jpg" alt="Stairs You Have To Climb Instrumental by Midheaven" loading="lazy" width="600" height="600" decoding="async"> </a>
                   <div class="release-details">
                     <div class="release-meta"><span>Single · 2025</span><span>STR-02-S</span></div>
                     <div class="release-title">
@@ -455,7 +487,7 @@
                     </div>
                   </div>
                 </article>
-                <article class="release-card"> <a class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/releases/R-36384790-1784451115-2446.jpg" alt="Stairs You Have To Climb by Midheaven" loading="lazy"> </a>
+                <article class="release-card"> <a href="https://www.discogs.com/release/36384790" class="release-image" target="_blank" rel="noopener noreferrer"> <img src="images/releases/R-36384790-1784451115-2446.jpg" alt="Stairs You Have To Climb by Midheaven" loading="lazy" width="600" height="600" decoding="async"> </a>
                   <div class="release-details">
                     <div class="release-meta"><span>Single · 2025</span><span>STR-01-S</span></div>
                     <div class="release-title">
@@ -470,10 +502,19 @@
             </details>
           </div>
         </div>
+        <div class="catalogue-controls" hidden aria-label="Catalogue navigation">
+          <button type="button" class="catalogue-prev" aria-label="Previous release" aria-controls="catalogueGrid">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+          </button>
+          <span class="catalogue-position" aria-live="polite" aria-atomic="true">1 / 15</span>
+          <button type="button" class="catalogue-next" aria-label="Next release" aria-controls="catalogueGrid">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+        </div>
       </div>
     </section>
   </div>
-  <section class="services-offer rgba(0, 0, 0, .07)" id="services">
+  <section class="services-offer" id="services">
     <div class="services-offer-heading">
       <h2>One creative partnership and
         everything is in place</h2>
@@ -488,7 +529,7 @@
       </div>
       <div class="services-offer-price" aria-live="polite" aria-atomic="true">
         <div class="services-price-amount"> <span class="services-price-value">€350</span> <span class="services-period">/ month</span> </div>
-        <span class="services-price-caption"> One creative partnership </span> </div>
+        <span class="services-price-caption">One complete creative partnership</span> </div>
       <div class="services-offer-description"> <strong class="services-plan-title">Everything your music needs</strong>
         <div class="services-progress"> <span></span> </div>
         <small class="services-plan-subtitle">Up to 10 hours of creative work monthly</small> </div>
@@ -501,7 +542,7 @@
         <div class="services-offer-item"><span class="services-check"></span><span>Digital distribution and release support</span></div>
         <div class="services-offer-item"><span class="services-check"></span><span>Creative direction and collaboration</span></div>
       </div>
-      <a href="mailto:strednebarecords@gmail.com"
+      <a href="mailto:strednebarecords@gmail.com?subject=Complete%20Membership%20Inquiry"
      class="services-offer-button"> Let's work </a>  <span class="services-offer-terms"> Up to 10 hours of combined creative and production work per month.
       Additional work can be arranged separately. </span> </div>
   </section>
@@ -515,8 +556,8 @@
     <div class="faq-grid">
       <div class="faq-column">
         <div class="faq-item">
-          <button class="faq-question" aria-expanded="false"> <span class="faq-icon"></span> <span>What is Stredneba Records?</span> </button>
-          <div class="faq-answer">
+          <button type="button" class="faq-question" id="faq-question-1" aria-controls="faq-answer-1" aria-expanded="false"> <span class="faq-icon"></span> <span>What is Stredneba Records?</span> </button>
+          <div class="faq-answer" id="faq-answer-1">
             <p> Stredneba Records is an independent creative music
               label focused on original music, artist development
               and multidisciplinary creative projects. We bring
@@ -526,8 +567,8 @@
           </div>
         </div>
         <div class="faq-item">
-          <button class="faq-question" aria-expanded="false"> <span class="faq-icon"></span> <span>What services do you offer?</span> </button>
-          <div class="faq-answer">
+          <button type="button" class="faq-question" id="faq-question-2" aria-controls="faq-answer-2" aria-expanded="false"> <span class="faq-icon"></span> <span>What services do you offer?</span> </button>
+          <div class="faq-answer" id="faq-answer-2">
             <p> Our services cover the creative process from
               the first idea to the final release. This includes
               songwriting, composition, recording, music
@@ -537,8 +578,8 @@
           </div>
         </div>
         <div class="faq-item">
-          <button class="faq-question" aria-expanded="false"> <span class="faq-icon"></span> <span>Can I work with you without a subscription?</span> </button>
-          <div class="faq-answer">
+          <button type="button" class="faq-question" id="faq-question-3" aria-controls="faq-answer-3" aria-expanded="false"> <span class="faq-icon"></span> <span>Can I work with you without a subscription?</span> </button>
+          <div class="faq-answer" id="faq-answer-3">
             <p> Absolutely. You can book individual studio and
               production services at an hourly rate without
               committing to a monthly membership. Our Studio
@@ -547,8 +588,8 @@
           </div>
         </div>
         <div class="faq-item">
-          <button class="faq-question" aria-expanded="false"> <span class="faq-icon"></span> <span>Do I need finished music already?</span> </button>
-          <div class="faq-answer">
+          <button type="button" class="faq-question" id="faq-question-4" aria-controls="faq-answer-4" aria-expanded="false"> <span class="faq-icon"></span> <span>Do I need finished music already?</span> </button>
+          <div class="faq-answer" id="faq-answer-4">
             <p> Not at all. You can approach us with a finished
               recording, a demo, an unfinished composition
               or simply an idea. Depending on your chosen
@@ -557,8 +598,8 @@
           </div>
         </div>
         <div class="faq-item">
-          <button class="faq-question" aria-expanded="false"> <span class="faq-icon"></span> <span>What genres of music do you work with?</span> </button>
-          <div class="faq-answer">
+          <button type="button" class="faq-question" id="faq-question-5" aria-controls="faq-answer-5" aria-expanded="false"> <span class="faq-icon"></span> <span>What genres of music do you work with?</span> </button>
+          <div class="faq-answer" id="faq-answer-5">
             <p> We are interested in original music rather than
               limiting ourselves to a particular genre.
               Alternative, rock, experimental, electronic,
@@ -570,8 +611,8 @@
       </div>
       <div class="faq-column">
         <div class="faq-item">
-          <button class="faq-question" aria-expanded="false"> <span class="faq-icon"></span> <span>What is the difference between the plans?</span> </button>
-          <div class="faq-answer">
+          <button type="button" class="faq-question" id="faq-question-6" aria-controls="faq-answer-6" aria-expanded="false"> <span class="faq-icon"></span> <span>What is the difference between the plans?</span> </button>
+          <div class="faq-answer" id="faq-answer-6">
             <p> Essential is a monthly membership offering up to
               3 hours of creative support for €120. Studio is
               a flexible, pay-as-you-go service billed at €35
@@ -581,8 +622,8 @@
           </div>
         </div>
         <div class="faq-item">
-          <button class="faq-question" aria-expanded="false"> <span class="faq-icon"></span> <span>What happens if I need more hours?</span> </button>
-          <div class="faq-answer">
+          <button type="button" class="faq-question" id="faq-question-7" aria-controls="faq-answer-7" aria-expanded="false"> <span class="faq-icon"></span> <span>What happens if I need more hours?</span> </button>
+          <div class="faq-answer" id="faq-answer-7">
             <p> If your project requires more time than your
               membership includes, additional work can be
               arranged separately. We will discuss the scope,
@@ -591,8 +632,8 @@
           </div>
         </div>
         <div class="faq-item">
-          <button class="faq-question" aria-expanded="false"> <span class="faq-icon"></span> <span>Where will my music be available?</span> </button>
-          <div class="faq-answer">
+          <button type="button" class="faq-question" id="faq-question-8" aria-controls="faq-answer-8" aria-expanded="false"> <span class="faq-icon"></span> <span>Where will my music be available?</span> </button>
+          <div class="faq-answer" id="faq-answer-8">
             <p> We can support digital releases across major
               streaming platforms, including Spotify,
               Apple Music, YouTube Music, Amazon Music,
@@ -602,8 +643,8 @@
           </div>
         </div>
         <div class="faq-item">
-          <button class="faq-question" aria-expanded="false"> <span class="faq-icon"></span> <span>Do I keep the rights to my music?</span> </button>
-          <div class="faq-answer">
+          <button type="button" class="faq-question" id="faq-question-9" aria-controls="faq-answer-9" aria-expanded="false"> <span class="faq-icon"></span> <span>Do I keep the rights to my music?</span> </button>
+          <div class="faq-answer" id="faq-answer-9">
             <p> We believe in transparent creative partnerships.
               Ownership, royalties, licensing and usage rights
               are discussed and agreed upon before a project
@@ -613,8 +654,8 @@
           </div>
         </div>
         <div class="faq-item">
-          <button class="faq-question" aria-expanded="false"> <span class="faq-icon"></span> <span>How do I get started?</span> </button>
-          <div class="faq-answer">
+          <button type="button" class="faq-question" id="faq-question-10" aria-controls="faq-answer-10" aria-expanded="false"> <span class="faq-icon"></span> <span>How do I get started?</span> </button>
+          <div class="faq-answer" id="faq-answer-10">
             <p> Simply get in touch and tell us a little about
               yourself and your project. Include links to
               your music, demos or other creative work if
@@ -629,7 +670,22 @@
   <footer class="site-footer container">
     <div class="footer-marquee">
       <div class="footer-marquee-track">
-        <div class="footer-marquee-logos" id="footerDistributionLogos"></div>
+        <div class="footer-marquee-logos" id="footerDistributionLogos">
+            <div class="footer-marquee-logo"><iconify-icon icon="simple-icons:spotify" aria-hidden="true"></iconify-icon><span>Spotify</span></div>
+            <div class="footer-marquee-logo"><iconify-icon icon="simple-icons:applemusic" aria-hidden="true"></iconify-icon><span>Apple Music</span></div>
+            <div class="footer-marquee-logo"><iconify-icon icon="simple-icons:youtubemusic" aria-hidden="true"></iconify-icon><span>YouTube Music</span></div>
+            <div class="footer-marquee-logo"><iconify-icon icon="simple-icons:amazonmusic" aria-hidden="true"></iconify-icon><span>Amazon Music</span></div>
+            <div class="footer-marquee-logo"><iconify-icon icon="simple-icons:deezer" aria-hidden="true"></iconify-icon><span>Deezer</span></div>
+            <div class="footer-marquee-logo"><iconify-icon icon="simple-icons:tidal" aria-hidden="true"></iconify-icon><span>TIDAL</span></div>
+            <div class="footer-marquee-logo"><iconify-icon icon="simple-icons:bandcamp" aria-hidden="true"></iconify-icon><span>Bandcamp</span></div>
+            <div class="footer-marquee-logo"><iconify-icon icon="simple-icons:tiktok" aria-hidden="true"></iconify-icon><span>TikTok</span></div>
+            <div class="footer-marquee-logo"><iconify-icon icon="simple-icons:instagram" aria-hidden="true"></iconify-icon><span>Instagram</span></div>
+            <div class="footer-marquee-logo"><iconify-icon icon="simple-icons:youtube" aria-hidden="true"></iconify-icon><span>YouTube</span></div>
+            <div class="footer-marquee-logo"><iconify-icon icon="simple-icons:facebook" aria-hidden="true"></iconify-icon><span>Facebook</span></div>
+            <div class="footer-marquee-logo"><iconify-icon icon="simple-icons:audiomack" aria-hidden="true"></iconify-icon><span>Audiomack</span></div>
+            <div class="footer-marquee-logo"><iconify-icon icon="simple-icons:pandora" aria-hidden="true"></iconify-icon><span>Pandora</span></div>
+            <div class="footer-marquee-logo"><iconify-icon icon="simple-icons:iheartradio" aria-hidden="true"></iconify-icon><span>iHeartRadio</span></div>
+          </div>
       </div>
     </div>
     <div class="footer-main">
@@ -641,7 +697,7 @@
       <div class="footer-links">
         <div class="footer-column">
           <h4>Explore</h4>
-          <a href="index.html#releases">Catalouge</a> <a href="index.html#about">The Label</a> <a href="index.html#faq">FAQ</a></div>
+          <a href="#releases">Catalogue</a> <a href="#about">The Label</a> <a href="#faq">FAQ</a></div>
 		   <div class="footer-column">
           <h4>Connect</h4>
         <a href="https://www.instagram.com/strednebarecords/" target="_blank"
@@ -672,7 +728,7 @@
     <div class="footer-bottom"> <span>© 2027 Stredneba Records</span> </div>
   </footer>
 </main>
-<script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script> 
+<script async src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script> 
 <script src="style/java.js"></script>
 </body>
 </html>
