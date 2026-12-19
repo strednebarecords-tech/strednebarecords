@@ -36,6 +36,7 @@
     const links = document.getElementById("navLinks");
     const mobile = window.matchMedia("(max-width: 850px)");
     if (!button || !links) return;
+
     function setOpen(open, returnFocus = false) {
       links.classList.toggle("open", open);
       button.classList.toggle("active", open);
@@ -65,6 +66,7 @@
     copy.classList.add("clone");
     copy.setAttribute("aria-hidden", "true");
     track.appendChild(copy);
+
     function measure() {
       const width = group.getBoundingClientRect().width;
       if (width > 0) track.style.setProperty(durationProperty, Math.max(12, width / 35) + "s");
@@ -100,6 +102,7 @@
       if (maxScroll() > 0 && grid.scrollLeft >= maxScroll() - 3) return items.length - 1;
       return items.reduce((best, item, i) => Math.abs(offset(item) - grid.scrollLeft) < Math.abs(offset(items[best]) - grid.scrollLeft) ? i : best, 0);
     }
+
     function updateControls() {
       if (!isMobile) return;
       const index = currentIndex();
@@ -112,24 +115,35 @@
     grid.addEventListener("scroll", () => {
       window.clearTimeout(scrollTimer);
       scrollTimer = window.setTimeout(updateControls, 100);
-    }, { passive: true });
+    }, {
+      passive: true
+    });
 
     function goTo(index) {
       const items = cards();
       const target = items[Math.max(0, Math.min(index, items.length - 1))];
       if (!target) return;
-      grid.scrollTo({ left: Math.min(maxScroll(), offset(target)), behavior: reduced.matches ? "auto" : "smooth" });
+      grid.scrollTo({
+        left: Math.min(maxScroll(), offset(target)),
+        behavior: reduced.matches ? "auto" : "smooth"
+      });
     }
     prev.addEventListener("click", () => goTo(currentIndex() - 1));
     next.addEventListener("click", () => goTo(currentIndex() + 1));
     grid.addEventListener("keydown", event => {
       if (!isMobile || event.target !== grid) return;
-      const indexes = { ArrowLeft: currentIndex() - 1, ArrowRight: currentIndex() + 1, Home: 0, End: cards().length - 1 };
+      const indexes = {
+        ArrowLeft: currentIndex() - 1,
+        ArrowRight: currentIndex() + 1,
+        Home: 0,
+        End: cards().length - 1
+      };
       if (Object.prototype.hasOwnProperty.call(indexes, event.key)) {
         event.preventDefault();
         goTo(indexes[event.key]);
       }
     });
+
     function updateLayout() {
       if (mobile.matches) {
         if (!isMobile) desktopOpen = accordion.open;
@@ -182,67 +196,67 @@
   function initPricing() {
     const card = document.querySelector(".services-offer-card");
     if (!card) return;
-  const plans = {
-    essential: {
-      price: "€120",
-      period: "/ month",
-      caption: "Creative support for independent artists",
-      title: "Build your musical foundation",
-      subtitle: "Up to 3 hours of creative support monthly",
-      progress: "30%",
-      terms: "Includes up to 3 hours of creative support per month. Additional work can be arranged separately.",
-      button: "Get started",
-      subject: "Essential Membership Inquiry",
-      features: [
-        "Creative consultation and direction",
-        "Songwriting feedback and development",
-        "Recording guidance",
-        "Release planning and support",
-        "Digital distribution guidance"
-      ]
-    },
+    const plans = {
+      essential: {
+        price: "€120",
+        period: "/ month",
+        caption: "Creative support for independent artists",
+        title: "Build your musical foundation",
+        subtitle: "Up to 3 hours of creative support monthly",
+        progress: "30%",
+        terms: "Includes up to 3 hours of creative support per month. Additional work can be arranged separately.",
+        button: "Get started",
+        subject: "Essential Membership Inquiry",
+        features: [
+          "Creative consultation and direction",
+          "Songwriting feedback and development",
+          "Recording guidance",
+          "Release planning and support",
+          "Digital distribution guidance"
+        ]
+      },
 
-    studio: {
-      price: "€35",
-      period: "/ hour",
-      caption: "Flexible studio and production services",
-      title: "Your music. Your session.",
-      subtitle: "Pay only for the time you book",
-      progress: "60%",
-      terms: "Hourly service. Session scope and availability are agreed upon before booking.",
-      button: "Book a session",
-      subject: "Studio Session Inquiry",
-      features: [
-        "Recording sessions",
-        "Vocal and instrumental tracking",
-        "Music production and arrangement",
-        "Editing and sound design",
-        "Mixing and mastering",
-        "Individual studio consultation"
-      ]
-    },
+      studio: {
+        price: "€35",
+        period: "/ hour",
+        caption: "Flexible studio and production services",
+        title: "Your music. Your session.",
+        subtitle: "Pay only for the time you book",
+        progress: "60%",
+        terms: "Hourly service. Session scope and availability are agreed upon before booking.",
+        button: "Book a session",
+        subject: "Studio Session Inquiry",
+        features: [
+          "Recording sessions",
+          "Vocal and instrumental tracking",
+          "Music production and arrangement",
+          "Editing and sound design",
+          "Mixing and mastering",
+          "Individual studio consultation"
+        ]
+      },
 
-    complete: {
-      price: "€350",
-      period: "/ month",
-      caption: "One complete creative partnership",
-      title: "Everything your music needs",
-      subtitle: "Up to 10 hours of creative work monthly",
-      progress: "100%",
-      terms: "Includes up to 10 hours of combined creative and production work per month. Additional work can be arranged separately.",
-      button: "Let's work",
-      subject: "Complete Membership Inquiry",
-      features: [
-        "Songwriting and composition",
-        "Recording and studio sessions",
-        "Music production and arrangement",
-        "Mixing and mastering",
-        "Visual identity and artwork",
-        "Digital distribution and release support",
-        "Creative direction and collaboration"
-      ]
-    }
-  };
+      complete: {
+        price: "€350",
+        period: "/ month",
+        caption: "One complete creative partnership",
+        title: "Everything your music needs",
+        subtitle: "Up to 10 hours of creative work monthly",
+        progress: "100%",
+        terms: "Includes up to 10 hours of combined creative and production work per month. Additional work can be arranged separately.",
+        button: "Let's work",
+        subject: "Complete Membership Inquiry",
+        features: [
+          "Songwriting and composition",
+          "Recording and studio sessions",
+          "Music production and arrangement",
+          "Mixing and mastering",
+          "Visual identity and artwork",
+          "Digital distribution and release support",
+          "Creative direction and collaboration"
+        ]
+      }
+    };
 
     const buttons = Array.from(card.querySelectorAll(".services-plan-option"));
     const price = card.querySelector(".services-price-value");
@@ -305,6 +319,8 @@
     initMarquee(".distribution-track", "distributionLogos", "--marquee-duration");
     initMarquee(".footer-marquee-track", "footerDistributionLogos", "--footer-marquee-duration");
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, {
+    once: true
+  });
   else init();
 })();
