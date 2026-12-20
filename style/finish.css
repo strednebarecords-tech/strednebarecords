@@ -476,3 +476,83 @@ html:not(.faq-ready) .faq-question {
     transform: none;
   }
 }
+
+/* =========================================
+   PAGE ENTRANCE ANIMATION
+========================================= */
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Main page sections */
+
+.hero,
+.info-strip,
+.about-section,
+.tools-sections,
+.featured,
+.releases-section,
+.services-offer,
+.faq-section,
+.site-footer {
+  animation: pageEnter .3s ease-out both;
+}
+
+/* Slightly stagger the entrance */
+
+.info-strip {
+  animation-delay: 0.04s;
+}
+
+.about-section {
+  animation-delay: 0.07s;
+}
+
+.tools-sections {
+  animation-delay: 0.10s;
+}
+
+.featured {
+  animation-delay: 0.13s;
+}
+
+.releases-section {
+  animation-delay: 0.16s;
+}
+
+.services-offer {
+  animation-delay: 0.19s;
+}
+
+.faq-section {
+  animation-delay: 0.22s;
+}
+
+.site-footer {
+  animation-delay: 0.25s;
+}
+
+/* Accessibility: respect reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero,
+  .info-strip,
+  .about-section,
+  .tools-sections,
+  .featured,
+  .releases-section,
+  .services-offer,
+  .faq-section,
+  .site-footer {
+    animation: none;
+  }
+}
