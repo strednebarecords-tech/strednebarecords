@@ -68,7 +68,7 @@ iconify-icon:not(:defined) {
   display: none;
 }
 .distribution-track.marquee-ready:hover, .footer-marquee-track.marquee-ready:hover {
-  animation-play-state: paused;
+
 }
 /* Keyboard and pointer access to records, without changing cover styling. */
 .release-image {
