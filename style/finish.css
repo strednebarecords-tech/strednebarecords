@@ -79,7 +79,6 @@ iconify-icon:not(:defined) {
 }
 @media (hover: hover) and (pointer: fine) {
   .release-image:hover img {
-    transform: scale(1.025);
   }
 }
 .release-meta {
@@ -100,7 +99,7 @@ iconify-icon:not(:defined) {
 .services-plan-switch {
   gap: var(--control-gap);
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  background: var(--soft);
+  background: transparent;
 }
 .services-plan-indicator {
   width: calc((100% - 12px - 2 * var(--control-gap)) / 3);
@@ -131,7 +130,6 @@ iconify-icon:not(:defined) {
   border-color: var(--line);
 }
 .services-check::after {
-  content: "✓";
   color: var(--ink);
 }
 .services-offer-item {
@@ -264,15 +262,12 @@ iconify-icon:not(:defined) {
     width: 44px;
     height: 44px;
     flex-shrink: 0;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    color: var(--ink);
+	  border: none;
+    color: var(--secondary);
     background: transparent;
     cursor: pointer;
   }
-  .catalogue-controls button:not(:disabled):hover {
-    background: var(--soft);
-  }
+
   .catalogue-controls button:disabled {
     opacity: .35;
     cursor: default;
@@ -474,85 +469,5 @@ html:not(.faq-ready) .faq-question {
   }
   .release-image:hover img {
     transform: none;
-  }
-}
-
-/* =========================================
-   PAGE ENTRANCE ANIMATION
-========================================= */
-
-@keyframes pageEnter {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Main page sections */
-
-.hero,
-.info-strip,
-.about-section,
-.tools-sections,
-.featured,
-.releases-section,
-.services-offer,
-.faq-section,
-.site-footer {
-  animation: pageEnter .3s ease-out both;
-}
-
-/* Slightly stagger the entrance */
-
-.info-strip {
-  animation-delay: 0.04s;
-}
-
-.about-section {
-  animation-delay: 0.07s;
-}
-
-.tools-sections {
-  animation-delay: 0.10s;
-}
-
-.featured {
-  animation-delay: 0.13s;
-}
-
-.releases-section {
-  animation-delay: 0.16s;
-}
-
-.services-offer {
-  animation-delay: 0.19s;
-}
-
-.faq-section {
-  animation-delay: 0.22s;
-}
-
-.site-footer {
-  animation-delay: 0.25s;
-}
-
-/* Accessibility: respect reduced motion */
-
-@media (prefers-reduced-motion: reduce) {
-  .hero,
-  .info-strip,
-  .about-section,
-  .tools-sections,
-  .featured,
-  .releases-section,
-  .services-offer,
-  .faq-section,
-  .site-footer {
-    animation: none;
   }
 }
