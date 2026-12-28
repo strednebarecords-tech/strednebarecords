@@ -18,7 +18,7 @@
 <script>
   (function () {
     const hour = new Date().getHours();
-    if (hour >= 20 || hour < 8) {
+    if (hour >= 16 || hour < 8) {
       document.documentElement.dataset.theme = "dark";
       document.getElementById("theme-style").setAttribute("href", "style/style-dark.css");
       document.getElementById("theme-responsive").setAttribute("href", "style/responsive-dark.css");
