@@ -15,7 +15,7 @@
 
     function updateTheme() {
       const hour = new Date().getHours();
-      const dark = hour >= 20 || hour < 8;
+      const dark = hour >= 16 || hour < 8;
       const theme = dark ? "dark" : "light";
       if (root.dataset.theme === theme) return;
       base.setAttribute("href", dark ? "style/style-dark.css" : "style/style.css");
