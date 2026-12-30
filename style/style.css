@@ -578,6 +578,9 @@ body::after {
   object-fit: cover;
   transition: transform .4s ease;
 }
+
+
+
 .release-details {
   padding: 16px 5px 5px;
 }

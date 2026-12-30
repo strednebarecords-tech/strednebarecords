@@ -77,10 +77,7 @@ iconify-icon:not(:defined) {
 .release-image:focus-visible {
   outline-offset: -3px;
 }
-@media (hover: hover) and (pointer: fine) {
-  .release-image:hover img {
-  }
-}
+
 .release-meta {
   flex-wrap: wrap;
   align-items: baseline;
@@ -467,7 +464,4 @@ html:not(.faq-ready) .faq-question {
   .distribution-track .clone, .footer-marquee-track .clone {
     display: none;
   }
-  .release-image:hover img {
-    transform: none;
-  }
-}
+ }
